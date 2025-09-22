@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Feliz día, Arlit 🌼</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --soil:#3b2f2a;
+      --seed:#6b4f3b;
+      --stem:#2a8f4b;
+      --petal:#ffd54a;
+      --center:#f39c12;
+      --text:#fff;
+      --paper:#fff7e6;
+    }
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{display:grid;place-items:center;background:radial-gradient(1200px 600px at 10% 10%, #102439 0%, var(--bg) 40%), linear-gradient(180deg,#071223 0%, #0b1020 100%);color:var(--text)}
+
+    .card{
+      width:900px;max-width:94vw;background:linear-gradient(180deg,var(--paper),#fff);border-radius:16px;padding:28px 28px 38px;box-shadow:0 30px 60px rgba(2,8,23,.6);position:relative;overflow:hidden;border:1px solid rgba(0,0,0,.06)
+    }
+
+    .scene{width:260px;display:flex;flex-direction:column;align-items:center;margin-top:20px}
+    .pot{width:140px;height:90px;background:linear-gradient(180deg,#4b3628,#6b4f3b);border-radius:0 0 14px 14px; 
+         box-shadow:0 10px 20px rgba(0,0,0,.4);display:flex;align-items:flex-start;justify-content:center;padding-top:6px;transform:rotate(0deg)}
+    .seed{width:18px;height:26px;background:var(--seed);border-radius:50%;transform-origin:center bottom;box-shadow:inset -4px -6px 8px rgba(0,0,0,.2)}
+    .stem{position:relative;width:8px;background:linear-gradient(180deg,var(--stem),#1f6f38);border-radius:6px;margin-top:-8px;transform-origin:bottom center;height:0}
+    .leaf{position:absolute;width:60px;height:30px;background:linear-gradient(180deg,#39a563,#2b8a48);border-radius:40px;transform-origin:left center;left:14px;top:40px;opacity:0}
+
+    /* Ajuste de la flor para que no quede boca abajo */
+    .flower{position:relative;margin-top:-6px;transform-origin:center bottom;opacity:0;transform:rotate(180deg);}
+    .petal{width:58px;height:58px;background:var(--petal);border-radius:50%;position:absolute;left:50%;top:0;margin-left:-29px;transform-origin:50% 0%;box-shadow:inset -6px -8px 12px rgba(0,0,0,.08)}
+    .center{width:42px;height:42px;background:var(--center);border-radius:50%;position:relative;margin:0 auto;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+
+    /* Cambiar la traslación para que los pétalos vayan hacia arriba */
+    .p1{transform:rotate(0deg) translateY(30px)}
+    .p2{transform:rotate(45deg) translateY(30px)}
+    .p3{transform:rotate(90deg) translateY(30px)}
+    .p4{transform:rotate(135deg) translateY(30px)}
+    .p5{transform:rotate(180deg) translateY(30px)}
+    .p6{transform:rotate(225deg) translateY(30px)}
+    .p7{transform:rotate(270deg) translateY(30px)}
+    .p8{transform:rotate(315deg) translateY(30px)}
+
+    @keyframes growStem{0%{height:0}100%{height:170px}}
+    @keyframes popIn{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.05);opacity:1}100%{transform:scale(1);opacity:1}}
+    @keyframes seedDrop{0%{transform:translateY(-20px) scale(.9)}50%{transform:translateY(6px) scale(1.05)}100%{transform:translateY(0) scale(1)}}
+
+    .growing{animation:growStem 2200ms cubic-bezier(.18,.9,.3,1) forwards}
+    .pop{animation:popIn 700ms cubic-bezier(.2,.9,.3,1) forwards}
+    .seed-drop{animation:seedDrop 800ms ease forwards}
+
+    .letter{padding:12px 18px 8px;color:#2b2b2b;text-align:center}
+    .letter h1{font-size:28px;margin:0 0 6px;color:#2a2a2a}
+    .note{background:linear-gradient(180deg,rgba(255,255,255,.6),transparent);border-radius:8px;padding:14px 16px;border:1px dashed rgba(0,0,0,.05);min-height:150px}
+    .love-line{font-size:20px;line-height:1.3;margin-top:10px;white-space:pre-wrap;color:#4b3b2b}
+
+    .typewriter span{display:inline-block;opacity:0;transform:translateY(6px)}
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <div class="letter">
+      <h1>Para Arlit,</h1>
+      <div class="note">
+        <div class="love-line typewriter" id="message"></div>
+        <p style="margin-top:14px;color:#6b5a47;font-size:14px">Una flor que florece pensando en ti. 🌼</p>
+      </div>
+      
+    </div>
+    <div class="scene" id="scene">
+      <div class="pot" aria-hidden="true">
+        <div class="seed seed-drop"></div>
+      </div>
+      <div class="stem">
+        <div class="leaf"></div>
+      </div>
+      <div class="flower" aria-hidden="true">
+        <div class='petal p1'></div>
+        <div class='petal p2'></div>
+        <div class='petal p3'></div>
+        <div class='petal p4'></div>
+        <div class='petal p5'></div>
+        <div class='petal p6'></div>
+        <div class='petal p7'></div>
+        <div class='petal p8'></div>
+        <div class="center"></div>
+      </div>
+    </div>
+    
+    <div style="text-align:center;margin-top:20px;">
+      <button id="waterBtn" style="padding:8px 14px;border-radius:8px;border:0;background:#2b7bff;color:white;cursor:pointer;box-shadow:0 8px 20px rgba(43,123,255,.2)">Regar</button>
+    </div>
+    
+  </div>
+  <script>
+    const texto = "Feliz día, Arlit.\nQue tu sonrisa florezca siempre.\n— Con amor cesar.\n si ves las flores amarillas alrevez esque asi tienes mi mundo boca abajo eres la pisca de locura y fantasia que necesita mi mundo te amo";
+    //const texto1 = "si ves las flores amarillas alrevez esque asi tienes mi mundo boca abajo eres la pisca de locura y fantasia que necesita mi mundo te amo";
+    const messageEl = document.getElementById('message');
+    const waterBtn = document.getElementById('waterBtn');
+    const scene = document.getElementById('scene');
+    let watered = false;
+  
+
+
+    function animateFlower(){
+      const seed = scene.querySelector('.seed');
+      const stem = scene.querySelector('.stem');
+      const leaf = scene.querySelector('.leaf');
+      const flower = scene.querySelector('.flower');
+      seed.classList.add('pop');
+      setTimeout(()=>{stem.classList.add('growing');},600);
+      setTimeout(()=>{leaf.style.opacity=1;leaf.style.transform='translateX(-18px) rotate(-18deg)';leaf.classList.add('pop');},1400);
+      setTimeout(()=>{flower.style.opacity=1;flower.classList.add('pop');},2000);
+    }
+
+    function plantSequence(){
+      if(watered) return;
+      watered = true;
+      animateFlower();
+      setTimeout(()=>{typeWriter(texto,40)}, 3000);
+    }
+
+    function typeWriter(text, speed){
+      messageEl.innerHTML = '';
+      const lines = text.split('\n');
+      let totalDelay = 0;
+      lines.forEach((line)=>{
+        const lineWrap = document.createElement('div');
+        for(let i=0;i<line.length;i++){
+          const ch = document.createElement('span');
+          ch.textContent = line[i];
+          lineWrap.appendChild(ch);
+          setTimeout(()=>{ch.style.opacity=1;ch.style.transform='translateY(0)';}, totalDelay + i*speed);
+        }
+        messageEl.appendChild(lineWrap);
+        totalDelay += (line.length * speed) + 160;
+      });
+    }
+
+    waterBtn.addEventListener('click', ()=>{
+      plantSequence();
+      waterBtn.disabled = true;
+      waterBtn.textContent = 'Regado 💧';
+    });
+  </script>
+
+</body>
+</html>
